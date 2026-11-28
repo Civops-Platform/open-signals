@@ -21,7 +21,7 @@ const API = 'https://quickstats.nass.usda.gov/api/api_GET/';
 
 // Approximate state centroids, so a row can sit on a map; US total uses the
 // geographic centre of the contiguous states.
-const STATE_CENTROIDS = {
+export const STATE_CENTROIDS = {
   US: [39.8, -98.6], AL: [32.8, -86.8], AR: [34.9, -92.4], AZ: [34.3, -111.7], CA: [37.2, -119.5], CO: [39.0, -105.5],
   CT: [41.6, -72.7], DE: [39.0, -75.5], FL: [28.6, -82.4], GA: [32.7, -83.4], IA: [42.1, -93.5], ID: [44.4, -114.6],
   IL: [40.0, -89.2], IN: [39.9, -86.3], KS: [38.5, -98.4], KY: [37.5, -85.3], LA: [31.1, -92.0], MA: [42.3, -71.8],

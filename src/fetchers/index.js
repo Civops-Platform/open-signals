@@ -34,6 +34,9 @@ import { corroboration } from './corroborate.js';
 import { digitrafficAis } from './digitraffic.js';
 import { osmDataCenters } from './data-centers.js';
 import { secFilings } from './sec-filings.js';
+import { noaaNhc } from './nhc.js';
+import { nhtsaRecalls } from './nhtsa-recalls.js';
+import { eiaElectricityPrice } from './eia.js';
 import { usaceMvnLocks, nrcsSnotel, usDroughtMonitor, spcStormReports, nifcWfigs } from './us-water-hazards.js';
 
 export const FETCHERS = Object.fromEntries(
@@ -42,5 +45,5 @@ export const FETCHERS = Object.fromEntries(
     openMeteoFlood, openMeteoAir, smithsonianVolcanoes,
     amsBargeLocks, btsBorderCrossings, epaTri, epaCampd,
     usaceMvnLocks, nrcsSnotel, usDroughtMonitor, spcStormReports, nifcWfigs,
-    adsbLol, nasaFirms, nwsAlerts, usbrRise, corroboration, digitrafficAis, osmDataCenters, secFilings].map((x) => [x.source, x]),
+    adsbLol, nasaFirms, nwsAlerts, usbrRise, corroboration, digitrafficAis, osmDataCenters, secFilings, noaaNhc, nhtsaRecalls, eiaElectricityPrice].map((x) => [x.source, x]),
 );

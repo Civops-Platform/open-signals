@@ -1,0 +1,16 @@
+# Weekly hub diff for open-signals. NOT installed anywhere yet: copy to /etc/systemd/system/ on the DGX
+# (ssh rdcahalane@100.69.127.48), `systemctl daemon-reload`, then `systemctl enable --now open-signals-hub-watch.timer`.
+# It writes candidate catalogue rows for a person to review; it never edits catalog/sources.json.
+[Unit]
+Description=open-signals hub watcher (diffs God's Eye View, World Monitor and the MCP Registry against the catalogue)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=rdcahalane
+WorkingDirectory=/home/rdcahalane/open-signals
+Environment=HUB_WATCH_STATE=/home/rdcahalane/.local/state/open-signals/hub-watch
+ExecStart=/usr/bin/env node scripts/watch-hubs.mjs
+TimeoutStartSec=10min
+Nice=10

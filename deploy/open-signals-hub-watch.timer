@@ -1,0 +1,11 @@
+# Companion to open-signals-hub-watch.service; same install note. Mondays 05:30, before the 07:00 brief.
+[Unit]
+Description=Weekly open-signals hub watch
+
+[Timer]
+OnCalendar=Mon 05:30
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

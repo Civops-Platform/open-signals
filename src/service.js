@@ -26,7 +26,7 @@ const TTL_MIN = {
   'gem-trackers': 1440, 'open-meteo-flood': 720, 'open-meteo-air': 180, 'smithsonian-gvp': 720,
   'usda-ams-barge': 360, 'bts-border-crossings': 1440, 'epa-tri': 1440, 'epa-campd': 1440,
   'usace-mvn-locks': 30, 'nrcs-snotel': 360, 'us-drought-monitor': 720, 'noaa-spc-reports': 10, 'nifc-wfigs': 15,
-  'adsb-lol': 2, 'nasa-firms': 30, 'nws-alerts': 5, 'usbr-rise': 360, corroboration: 10, 'digitraffic-ais': 1, 'osm-data-centers': 1440, 'sec-filings': 60,
+  'adsb-lol': 2, 'nasa-firms': 30, 'nws-alerts': 5, 'usbr-rise': 360, corroboration: 10, 'digitraffic-ais': 1, 'osm-data-centers': 1440, 'sec-filings': 60, 'noaa-nhc': 15, 'nhtsa-recalls': 360, eia: 720,
 };
 
 // Places a fetcher reads when the caller names none.
@@ -311,6 +311,12 @@ export const LAYERS = {
   weather_alerts: { label: 'Weather watches and warnings (NWS)', source: 'nws-alerts', metric: 'weather_alert', unit: 'severity', value: valueOf, events: true,
     extra: (r) => ({ event: r.fields.event, severity: r.fields.severity, urgency: r.fields.urgency, onset: r.fields.onset, ends: r.fields.ends, expires: r.fields.expires }),
     read: 'Active NWS alerts, one point per alert per county (Census internal point). Value is NWS severity: 4 extreme, 3 severe, 2 moderate, 1 minor. state=XX, kind=warning|watch|advisory and event= (e.g. Red Flag Warning) narrow it; marine=true adds marine alerts at their polygon centre. Not a substitute for the official warning: follow NWS.' },
+  nhc_storms: { label: 'Atlantic and Pacific hurricanes now (NOAA NHC)', source: 'noaa-nhc', metric: 'nhc_storm', unit: 'kt', value: valueOf, events: true,
+    extra: (r) => ({ classification: r.fields.classification_name, basin: r.fields.basin, pressure_mb: r.fields.pressure_mb, movement_dir_deg: r.fields.movement_dir_deg, movement_speed_mph: r.fields.movement_speed_mph, advisory_url: r.fields.advisory_url }),
+    read: 'Every system the National Hurricane Center is advising on (Atlantic, eastern and central Pacific) at its latest advisory position; value is maximum sustained wind in knots. Empty outside the season and between systems. A summary, not the advisory: follow NHC and your local NWS office.' },
+  electricity_prices: { label: 'Retail electricity price by state (EIA)', source: 'eia', metric: 'electricity_price', unit: 'cents/kWh', value: valueOf, events: true,
+    extra: (r) => ({ sector: r.fields.sector, period: r.fields.period, state: r.fields.state }),
+    read: 'Average retail price of electricity by state for the latest month EIA has published, at the state centroid; sector=ALL|RES|COM|IND. Needs an EIA_API_KEY on the server, otherwise the layer says so.' },
   reservoirs_west: { label: 'Reservoir storage, western US (Bureau of Reclamation)', source: 'usbr-rise', metric: 'reservoir_storage', unit: 'acre-feet', value: valueOf, events: true,
     extra: (r) => ({ change_7d_af: r.fields.change_7d_af, region: r.fields.region, status: r.fields.status }),
     read: 'Latest daily storage at about 215 Reclamation reservoirs (Upper and Lower Colorado, Missouri, Columbia-Pacific Northwest, California-Great Basin, Arkansas-Rio Grande), with the change over the previous week; region= narrows it. Provisional values. Storage only: RISE gives no capacity, so no percent full.' },

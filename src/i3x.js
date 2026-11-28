@@ -67,6 +67,8 @@ export const I3X_LAYERS = {
   chemical_plant_heat: {},
   oil_gas_field_heat: {},
   weather_alerts: {},
+  nhc_storms: {},
+  electricity_prices: {},
   reservoirs_west: {},
   quake_corroboration: { q: { window: 'day' } },
   fire_corroboration: {},

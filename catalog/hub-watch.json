@@ -1,0 +1,8 @@
+{
+  "about": "What scripts/watch-hubs.mjs reads each week, one target per hub in catalog/hubs.json. kind: markdown-links (every external link in a markdown file, grouped by host), sitemap-groups (a sitemap's URLs under a prefix, grouped by the first path segment after it: a new group is a new feed area), mcp-registry (servers the official MCP Registry returns for each search word).",
+  "targets": [
+    { "hub": "gods-eye-view", "kind": "markdown-links", "url": "https://raw.githubusercontent.com/bilawalsidhu/gods-eye-view/main/DATA_SOURCES.md", "ignore_hosts": ["github.com", "img.shields.io", "creativecommons.org", "opendatacommons.org"] },
+    { "hub": "world-monitor", "kind": "sitemap-groups", "url": "https://www.worldmonitor.app/docs/sitemap.xml", "prefix": "https://www.worldmonitor.app/docs/api-reference/" },
+    { "hub": "mcp-registry", "kind": "mcp-registry", "url": "https://registry.modelcontextprotocol.io/v0/servers", "search": ["location", "geospatial", "earthquake", "weather", "hazard", "satellite", "open data"] }
+  ]
+}
