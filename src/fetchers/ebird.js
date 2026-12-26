@@ -54,9 +54,10 @@ export const ebird = {
         out.push(reading({
           source, id: `${region}:${code}:${today}`, at: today, metric: 'waterfowl_sightings', place: pl,
           value: count, unit: 'birds in latest report',
-          summary: `${name}, ${pl.name}: latest report ${count ?? 'present (no count)'} at ${o.locName || o.locId}, ${o.obsDt} (within the last 7 days)`,
+          summary: `${name}, ${pl.name}: latest report ${count ?? 'present (no count)'} at ${o.locName || o.locId}, ${o.obsDt} (reported within the last 7 days)`,
           fields: { species_code: code, common_name: name, region, latest_obs: o.obsDt, loc_id: o.locId, loc_name: o.locName ?? null,
-            window_days: 7, meaning: 'count in the most recent single report in the region, not a total' },
+            window_days: 7,
+            report_lat: o.lat ?? null, report_lng: o.lng ?? null, private_location: o.locationPrivate ?? null, meaning: 'count in the most recent single report in the region, not a total' },
           url: `https://ebird.org/region/${region}`, fetchedAt: now.toISOString(),
         }));
       }

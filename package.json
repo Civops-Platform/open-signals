@@ -12,6 +12,7 @@
     "./catalog": "./src/catalog.js",
     "./contract": "./src/contract.js",
     "./fetchers": "./src/fetchers/index.js",
+    "./fetchers/*": "./src/fetchers/*.js",
     "./server": "./src/server.js",
     "./mcp": "./src/mcp.js",
     "./i3x": "./src/i3x.js"

@@ -101,7 +101,7 @@ export function buildCropReadings(records, now, source) {
       place: p.loc.lat == null ? null : p.loc, value: p.value, unit: `pct ${p.stage}`,
       summary: `${p.loc.name} ${p.crop.toLowerCase()}: ${p.value}% ${p.stage}, week ending ${p.week}`
         + (five == null ? '' : ` (5-yr avg ${five}%, ${diff >= 0 ? '+' : ''}${diff} pts)`),
-      fields: { crop: p.crop, stage: p.stage, state: p.loc.id, five_year_avg: five, vs_five_year_avg: diff },
+      fields: { crop: p.crop, stage: p.stage, state: p.loc.id, state_name: p.loc.name, five_year_avg: five, vs_five_year_avg: diff },
       url, fetchedAt,
     }));
   }
@@ -112,7 +112,7 @@ export function buildCropReadings(records, now, source) {
       source, id: `${c.loc.id}:${slug(c.crop)}:${c.week}`, at: c.week, metric: 'crop_condition',
       place: c.loc.lat == null ? null : c.loc, value: g + e, unit: 'pct good+excellent',
       summary: `${c.loc.name} ${c.crop.toLowerCase()}: ${g + e}% good/excellent, week ending ${c.week}`,
-      fields: { crop: c.crop, state: c.loc.id, distribution: c.dist },
+      fields: { crop: c.crop, state: c.loc.id, state_name: c.loc.name, distribution: c.dist },
       url, fetchedAt,
     }));
   }

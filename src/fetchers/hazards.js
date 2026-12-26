@@ -68,6 +68,10 @@ export function parseBbox(v) {
 
 const num = (v) => (v == null || v === -999 || !Number.isFinite(Number(v)) ? null : Number(v));
 
+/** Every gauge NOAA tracks inside a box, as the API answers. */
+export const nwpsGauges = (f, b, timeoutMs = 30000) => getJson(f,
+  `https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=${b.xmin}&bbox.ymin=${b.ymin}&bbox.xmax=${b.xmax}&bbox.ymax=${b.ymax}&srid=EPSG_4326`, {}, timeoutMs);
+
 /**
  * NOAA National Water Prediction Service gauges in a bounding box: observed
  * stage and flow, the flood category it puts the river in, and the forecast
@@ -81,7 +85,7 @@ export const noaaNwps = {
   async fetch({ fetch: f, now, src, params = {} }) {
     const source = src('noaa-nwps');
     const [x0, y0, x1, y1] = parseBbox(params.bbox);
-    const data = await getJson(f, `https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=${x0}&bbox.ymin=${y0}&bbox.xmax=${x1}&bbox.ymax=${y1}&srid=EPSG_4326`, {}, 30000);
+    const data = await nwpsGauges(f, { xmin: x0, ymin: y0, xmax: x1, ymax: y1 });
     const out = [];
     for (const g of data.gauges || []) {
       const o = g.status?.observed || {};
