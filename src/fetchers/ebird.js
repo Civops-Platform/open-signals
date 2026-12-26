@@ -15,7 +15,7 @@ import { getJson, localDate, sleep as defaultSleep } from './http.js';
 async function getJsonRetry429(f, url, init, sleep, waits = [20_000, 60_000, 120_000]) {
   for (let i = 0; ; i++) {
     try {
-      return await getJson(f, url, init);
+      return await getJson(f, url, init, 20000, true); // this loop owns the 429 back-off
     } catch (e) {
       if (e.status !== 429 || i >= waits.length) throw e;
       await sleep(waits[i]);
