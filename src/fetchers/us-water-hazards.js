@@ -260,7 +260,17 @@ export const nifcWfigs = {
   async fetch({ fetch: f, now, src, params = {} }) {
     const source = src('nifc-wfigs');
     const where = WFIGS_KIND[params.kind] || WFIGS_KIND.wildfire;
-    const feats = await arcgisQuery(f, WFIGS_URL, { where, outFields: WFIGS_FIELDS.join(','), orderByFields: 'IncidentSize DESC', resultRecordCount: '2000' }, 60000);
+    // Paged: a truncated answer would drop the smallest fires without saying so.
+    const feats = [];
+    for (let page = 0; ; page++) {
+      if (page >= 50) throw new Error('WFIGS incidents: more than 50 pages');
+      const qs = new URLSearchParams({ f: 'json', outSR: '4326', returnGeometry: 'true', where, outFields: WFIGS_FIELDS.join(','),
+        orderByFields: 'IncidentSize DESC', resultOffset: String(feats.length), resultRecordCount: '2000' });
+      const d = await getJson(f, `${WFIGS_URL}/query?${qs}`, {}, 60000);
+      if (d.error || !Array.isArray(d.features)) throw new Error(`ArcGIS error from WFIGS incidents: ${JSON.stringify(d.error || d).slice(0, 200)}`);
+      feats.push(...d.features);
+      if (!d.features.length || !d.exceededTransferLimit) break;
+    }
     const out = [];
     for (const { attributes: a = {}, geometry: g } of feats) {
       const at = iso(a.ModifiedOnDateTime_dt) || iso(a.FireDiscoveryDateTime);
