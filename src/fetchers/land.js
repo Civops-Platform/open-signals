@@ -90,24 +90,24 @@ export async function snotelSnow({ fetch: f = fetch, now = new Date() } = {}) {
     getJson(f, `${AWDB}/stations?stationTriplets=*:*:SNTL&activeOnly=true&returnForecastPointMetadata=false&returnReservoirMetadata=false&returnStationElements=false`, {}, 120000),
     q('WTEQ'), q('SNWD'),
   ]);
-  const byTriplet = new Map((Array.isArray(wteq) ? wteq : []).map((s) => [s.stationTriplet, { ...s, data: [...(s.data || [])] }]));
-  for (const s of Array.isArray(snwd) ? snwd : []) {
+  // Any one of the three missing would turn into stations with no reading, or none at all.
+  if (![stations, wteq, snwd].every((x) => Array.isArray(x) && x.length)) throw new Error('AWDB returned no stations or no data');
+  const byTriplet = new Map(wteq.map((s) => [s.stationTriplet, { ...s, data: [...(s.data || [])] }]));
+  for (const s of snwd) {
     const have = byTriplet.get(s.stationTriplet);
     if (have) have.data.push(...(s.data || [])); else byTriplet.set(s.stationTriplet, s);
   }
-  const data = [...byTriplet.values()];
-  if (!Array.isArray(stations) || !Array.isArray(data) || !stations.length || !data.length) throw new Error('AWDB returned no stations');
-  const meta = new Map(stations.map((s) => [s.stationTriplet, s]));
   const latest = (st, code) => ((st.data || []).find((d) => d.stationElement?.elementCode === code)?.values || [])
     .filter((v) => num(v.value) != null).sort((a, b) => b.date.localeCompare(a.date))[0];
   const out = [];
-  for (const st of data) {
-    const s = meta.get(st.stationTriplet);
+  // Every active station is listed, with nulls when it has not reported: silent is not absent.
+  for (const s of stations) {
+    const st = byTriplet.get(s.stationTriplet) || {};
     const swe = latest(st, 'WTEQ'), depth = latest(st, 'SNWD');
-    if (!s || (!swe && !depth) || num(s.latitude) == null || num(s.longitude) == null) continue;
+    if (num(s.latitude) == null || num(s.longitude) == null) continue;
     out.push({
-      triplet: st.stationTriplet, name: s.name, state: s.stateCode, lat: num(s.latitude), lng: num(s.longitude), elevation_ft: num(s.elevation),
-      date: (swe || depth).date.slice(0, 10), swe_in: num(swe?.value), swe_median_in: num(swe?.median), depth_in: num(depth?.value),
+      triplet: s.stationTriplet, name: s.name, state: s.stateCode, lat: num(s.latitude), lng: num(s.longitude), elevation_ft: num(s.elevation),
+      date: (swe || depth)?.date.slice(0, 10) ?? null, swe_in: num(swe?.value), swe_median_in: num(swe?.median), depth_in: num(depth?.value),
       depth_date: depth ? depth.date.slice(0, 10) : null, url: `https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=${s.stationId}`,
     });
   }
